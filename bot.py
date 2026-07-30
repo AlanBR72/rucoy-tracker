@@ -117,28 +117,45 @@ def editar(msg_id,msg):
 
 def verificar_status():
 
-    try:
+    MAX_TENTATIVAS = 3
 
-        r = requests.get(url,timeout=10)
+    for tentativa in range(1, MAX_TENTATIVAS + 1):
 
-        soup = BeautifulSoup(r.text,"html.parser")
+        try:
 
-        texto = soup.text.lower()
+            r = requests.get(
+                url,
+                timeout=10,
+                headers={
+                    "User-Agent": "Mozilla/5.0"
+                }
+            )
 
-        if "currently online" in texto:
-            return "online"
+            r.raise_for_status()
 
-        return "offline"
+            soup = BeautifulSoup(r.text, "html.parser")
+            texto = soup.text.lower()
 
-    except Exception as e:
+            if "currently online" in texto:
+                return "online"
 
-        erro = f"⚠️ Erro ao acessar site: {e}"
+            return "offline"
 
-        print(erro)
+        except requests.exceptions.Timeout:
 
-        enviar(erro)
+            if tentativa < MAX_TENTATIVAS:
+                print(f"⏳ Timeout ({tentativa}/{MAX_TENTATIVAS}). Tentando novamente em 5s...")
+                time.sleep(5)
+            else:
+                print("🌐 Site do Rucoy indisponível após 3 tentativas.")
+                return None
 
-        return None
+        except Exception as e:
+
+            erro = f"⚠️ Erro ao acessar site: {e}"
+            print(erro)
+            enviar(erro)
+            return None
 
 # -----------------------
 # STATS (LEVEL / MAGIC / DEF)
