@@ -143,6 +143,8 @@ def verificar_status():
 
         except requests.exceptions.Timeout:
 
+            # Timeout: mostrar somente no console.
+            # Nunca enviar esse erro para o Discord.
             if tentativa < MAX_TENTATIVAS:
                 print(f"⏳ Timeout ({tentativa}/{MAX_TENTATIVAS}). Tentando novamente em 5s...")
                 time.sleep(5)
