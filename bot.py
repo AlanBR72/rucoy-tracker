@@ -11,7 +11,7 @@ import traceback
 # CONFIG
 # ----------------------- 
 
-CHAR_NAME = "Pravus Alan"
+CHAR_NAME = "Pravus Mustang"
 
 url = "https://www.rucoyonline.com/characters/Pravus%20Alan"
 
